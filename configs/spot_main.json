@@ -1,0 +1,49 @@
+{
+ "cheq_edge": [
+  "cheq",
+  {
+   "utd": 2,
+   "hidden_dims": [
+    128,
+    128
+   ]
+  }
+ ],
+ "dflf_edge": [
+  "dflf",
+  {
+   "hidden": [
+    128,
+    128
+   ]
+  }
+ ],
+ "ibrl": [
+  "ibrl",
+  {}
+ ],
+ "ilc": [
+  "ilc",
+  {}
+ ],
+ "ours_r3": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "ramp_laps": 15,
+   "il_epochs": 80,
+   "gated_alpha": true,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 2,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20
+  }
+ ],
+ "prior": [
+  "prior",
+  {}
+ ]
+}

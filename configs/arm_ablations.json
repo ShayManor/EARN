@@ -1,0 +1,357 @@
+{
+ "abl_h256": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "hidden_dims": [
+    256,
+    256
+   ]
+  }
+ ],
+ "abl_h64": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "hidden_dims": [
+    64,
+    64
+   ]
+  }
+ ],
+ "abl_nogate": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": false
+  }
+ ],
+ "abl_noil": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 0,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true
+  }
+ ],
+ "abl_nospread": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 0,
+   "ramp_laps": 15,
+   "gated_alpha": true
+  }
+ ],
+ "abl_ramp1_nogate": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 1,
+   "gated_alpha": false
+  }
+ ],
+ "abl_ramp30": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 30,
+   "gated_alpha": true
+  }
+ ],
+ "abl_ramp5": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 5,
+   "gated_alpha": true
+  }
+ ],
+ "abl_ramp60": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 60,
+   "gated_alpha": true
+  }
+ ],
+ "abl_rw1500": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "recent_window": 1500
+  }
+ ],
+ "abl_rw150": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "recent_window": 150
+  }
+ ],
+ "abl_rwuniform": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "recent_window": 20000
+  }
+ ],
+ "abl_sync_hard": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "sync_mode": "continuous_hard"
+  }
+ ],
+ "abl_sync_polyak": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "sync_mode": "continuous_polyak"
+  }
+ ],
+ "abl_warm10": [
+  "ours",
+  {
+   "warmup_laps": 10,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true
+  }
+ ],
+ "abl_warm25": [
+  "ours",
+  {
+   "warmup_laps": 25,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true
+  }
+ ],
+ "abl_uncgate_rel": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "ramp_laps": 15,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "gated_alpha": false,
+   "alpha_source": "uncertainty",
+   "unc_relative": true
+  }
+ ],
+ "abl_uncgate": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "ramp_laps": 15,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "gated_alpha": false,
+   "alpha_source": "uncertainty"
+  }
+ ],
+ "abl_alpha_1s": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "alpha_every_s": 1.0
+  }
+ ],
+ "abl_alpha_5s": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "alpha_every_s": 5.0
+  }
+ ],
+ "abl_alpha_step": [
+  "ours",
+  {
+   "warmup_laps": 3,
+   "il_epochs": 80,
+   "update_every": 1,
+   "gamma": 0.995,
+   "batch_size": 256,
+   "grad_steps": 8,
+   "actor_lr": 3e-05,
+   "policy_delay": 2,
+   "crash_spread_steps": 20,
+   "ramp_laps": 15,
+   "gated_alpha": true,
+   "alpha_every_s": 0.02
+  }
+ ]
+}
