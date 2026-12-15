@@ -8,7 +8,7 @@ EARN trains a reinforcement learning policy on the robot, starting from the cont
 
 ![Spot training lap 6 on the oval track](assets/earn_lap6_trace.png)
 
-Logged positions from Spot on a 15.68 m oval, seed 42. An X marks where Spot left the corridor and the lap stopped. In their first 13 training laps DFLF, CHEQ, and IBRL crash 7, 9, and 8 times, and EARN's first crash is on lap 23.
+An X marks where Spot left the corridor and the lap stopped. In their first 13 training laps DFLF, CHEQ, and IBRL crash 7, 9, and 8 times, and EARN's first crash is on lap 23.
 
 This repository contains the method, the four baselines, the three simulated robots, the Spot hardware runner, and every run file behind the paper's results. Setup, figure, and rerun commands are in `reproduction.txt`.
 

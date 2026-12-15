@@ -59,8 +59,6 @@ ax.annotate("", xy[i + 6], xy[i - 6], arrowprops=dict(arrowstyle="-|>,head_width
 ax.annotate("EARN", xy[i], xytext=(0, -44), textcoords="offset points", ha="center", va="top",
             color=EARN, fontweight="bold", fontsize=15, path_effects=halo)
 ax.text(cx.max() + 0.05, cy.min() - CORRIDOR_M, "\u00b142 cm corridor", color=MUTED, ha="right", va="top", fontsize=11)
-ax.set_title("Spot, training lap 6: EARN finishes the lap; DFLF, CHEQ and IBRL leave the corridor",
-             color=INK, fontsize=15, loc="left", pad=14)
 
 ax.set_aspect("equal")
 ax.axis("off")
