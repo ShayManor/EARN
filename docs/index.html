@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online RL Must Earn Control of the Robot</title>
+<meta name="description" content="EARN trains an RL policy on the robot and gives it more control after each completed lap. Boston Dynamics Spot doubles its controller's speed in 75 laps.">
+<meta property="og:title" content="Online RL Must Earn Control of the Robot">
+<meta property="og:description" content="EARN trains an RL policy on the robot and gives it more control after each completed lap.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shaymanor.github.io/EARN/">
+<meta property="og:image" content="https://shaymanor.github.io/EARN/static/method.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='9' width='24' height='14' rx='7' fill='none' stroke='%231f5fbf' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&display=swap">
+<style>
+:root { --ink: #1c2127; --muted: #59626c; --earn: #1f5fbf; --controller: #6f767d; --crash: #c5303c; --track: #eceff2; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 18px/1.6 Archivo, Helvetica, Arial, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 72px 24px 96px; }
+h1, h2 { font-stretch: 110%; font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.6vw, 3.7rem); line-height: 1.06; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.95rem); line-height: 1.2; letter-spacing: -.01em; }
+p { max-width: 68ch; margin: 16px 0 0; text-wrap: pretty; }
+a { color: var(--earn); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--earn); outline-offset: 3px; }
+section { margin-top: 88px; }
+figure { margin: 32px 0 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; line-height: 1.5; max-width: 76ch; }
+.authors { margin-top: 20px; font-size: 1.1rem; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.button { display: inline-block; padding: 10px 22px; border: 2px solid var(--earn); border-radius: 6px; background: #fff;
+  color: var(--earn); font: inherit; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.button:hover { background: #edf3fc; }
+.button.primary { background: var(--earn); color: #fff; }
+.button.primary:hover { background: #184d9c; }
+
+.race { margin-top: 48px; }
+.race svg { display: block; width: 100%; height: auto; aspect-ratio: 720 / 400; }
+.race text { font: 600 20px Archivo, Helvetica, Arial, sans-serif; }
+#clock { font-size: 54px; font-weight: 700; font-variant-numeric: tabular-nums; fill: var(--ink); }
+#race-note { font-weight: 400; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 12px; }
+.legend div { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.legend i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.legend span { font-weight: 400; font-variant-numeric: tabular-nums; min-width: 4.5em; }
+.legend .button { margin-left: auto; padding: 6px 18px; }
+
+.narrow { max-width: 680px; }
+pre { margin: 24px 0 0; padding: 20px; overflow-x: auto; background: #f4f6f8; border-radius: 6px; font-size: .85rem; line-height: 1.55; }
+#copy { margin-top: 16px; }
+@media (max-width: 720px) {
+  main { padding: 40px 20px 64px; }
+  section { margin-top: 64px; }
+  .race text { font-size: 30px; }
+  #clock { font-size: 72px; }
+  .legend .button { margin-left: 0; }
+  .wide { overflow-x: auto; }
+  .wide img { width: 760px; max-width: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Online RL Must Earn Control of the Robot</h1>
+    <p class="authors"><a href="https://shaymanor.com">Shay Manor</a> and Aniket Bera, Purdue University</p>
+    <div class="links">
+      <a class="button primary" href="https://arxiv.org/abs/2612.19296">Paper</a>
+      <a class="button" href="https://github.com/ShayManor/EARN">Code</a>
+    </div>
+  </header>
+
+  <figure class="race">
+    <svg id="race" viewBox="0 0 720 400" role="img" aria-label="Replay of three Spot laps. EARN finishes in 12.6 seconds, the controller at 0.70 m/s finishes in 25.4 seconds, and the controller at 1.00 m/s leaves the track at 7.4 seconds.">
+      <text id="race-note" x="360" y="200" text-anchor="middle">Loading laps</text>
+    </svg>
+    <div class="legend">
+      <div style="--c:var(--earn)"><i></i>EARN <span id="t-earn"></span></div>
+      <div style="--c:var(--controller)"><i></i>Controller, 0.70 m/s <span id="t-slow"></span></div>
+      <div style="--c:var(--crash)"><i></i>Controller, 1.00 m/s <span id="t-fast"></span></div>
+      <button class="button" id="replay" type="button">Replay</button>
+    </div>
+  </figure>
+
+  <section>
+    <h2>Spot doubles its controller’s speed in 75 laps of practice</h2>
+    <p>EARN trains a reinforcement learning policy directly on the robot, starting from the controller it already runs. On a Boston Dynamics Spot, that controller is pure pursuit tuned to 0.70 m/s. After 75 training laps, Spot walks the oval 2.03 times as fast.</p>
+    <p>Spot crashed 5 times while training with EARN, and 11 to 18 times with the other RL methods. It tracks the path less accurately at the higher speed, with 1.9 times the controller’s mean error.</p>
+    <figure class="narrow">
+      <img src="static/hardware.svg" width="354" height="238" loading="lazy" alt="Training speed on Spot for four methods. EARN reaches about twice the controller's speed with 5 crashes, DFLF levels off near 1.6 times with 11, CHEQ near 1.2 times with 18, and IBRL stays at the controller's speed with 14.">
+      <figcaption>Training speed on Spot, one run per method. Red marks are crashes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Each completed lap gives the policy more control</h2>
+    <p>The robot executes a weighted blend of the policy’s command and the controller’s command. The policy’s weight α starts at 0, rises one step after each completed lap, and falls two steps after each failed lap. At α = 1 the policy controls the robot alone.</p>
+    <p>The same weight appears in the training loss, which keeps the policy close to the controller while α is low.</p>
+    <figure>
+      <img src="static/method.png" width="1960" height="859" loading="lazy" alt="The RL policy and the controller are blended with weights alpha and one minus alpha. A completed lap raises alpha and a crash lowers it.">
+    </figure>
+  </section>
+
+  <section>
+    <h2>EARN is the fastest of five methods on three simulated robots</h2>
+    <p>With EARN, the simulated Spot is 1.71 times as fast as its controller, a Crazyflie drone 1.67 times, and a Franka arm 2.61 times. All three also track the path more accurately than under the controller.</p>
+    <figure class="wide">
+      <img src="static/simulation.svg" loading="lazy" alt="Evaluation speed, training speed, tracking error, and authority for EARN, DFLF, CHEQ, IBRL, and ILC on simulated Spot, drone, and arm.">
+      <figcaption>Means over 10 seeds, with a 95% interval for EARN. Speeds are relative to the controller.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Citation</h2>
+    <pre id="bibtex">@misc{manor2026onlinerlearncontrol,
+      title={Online RL Must Earn Control of the Robot},
+      author={Shay Manor and Aniket Bera},
+      year={2026},
+      eprint={2612.19296},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.19296},
+}</pre>
+    <button class="button" id="copy" type="button">Copy BibTeX</button>
+  </section>
+</main>
+
+<script>
+const COLORS = { slow: "#6f767d", fast: "#c5303c", earn: "#1f5fbf" };
+const HOLD_S = 3;  // pause on the finished race before it loops
+const svg = document.getElementById("race"), note = document.getElementById("race-note");
+
+const el = (tag, attrs) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return svg.appendChild(e);
+};
+
+fetch("static/race.json").then(r => { if (!r.ok) throw r.status; return r.json(); }).then(data => {
+  note.remove();
+  const xs = data.outer.map(p => p[0]), ys = data.outer.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.min(690 / (x1 - x0), 380 / (y1 - y0));
+  const px = ([x, y]) => [360 + (x - (x0 + x1) / 2) * k, 200 + (y - (y0 + y1) / 2) * k];
+  const d = pts => "M" + pts.map(p => px(p).map(v => v.toFixed(1)).join(" ")).join("L");
+
+  el("path", { d: d(data.outer) + "Z" + d(data.inner) + "Z", fill: "#eceff2", "fill-rule": "evenodd" });
+  el("path", { d: d(data.center) + "Z", fill: "none", stroke: "#b4bbc2", "stroke-width": 1.5, "stroke-dasharray": "6 7" });
+  const clock = el("text", { id: "clock", x: 360, y: 218, "text-anchor": "middle" });
+
+  const runs = Object.entries(data.laps).map(([name, lap]) => ({
+    name, crashed: lap.crashed, end: lap.pts.at(-1)[0],
+    pts: lap.pts.map(p => [p[0], ...px([p[1], p[2]])]),
+    trail: el("path", { fill: "none", stroke: COLORS[name], "stroke-width": name === "earn" ? 6 : 4, "stroke-linecap": "round", "stroke-linejoin": "round" }),
+    label: document.getElementById("t-" + name),
+  }));
+  for (const r of runs) {
+    r.dot = el("circle", { r: 11, fill: COLORS[r.name], stroke: "#fff", "stroke-width": 3 });
+    const [, x, y] = r.pts.at(-1);
+    if (r.crashed) r.cross = el("path", { d: `M${x - 10} ${y - 10}l20 20m0 -20l-20 20`, stroke: COLORS[r.name], "stroke-width": 6, "stroke-linecap": "round" });
+  }
+  const total = Math.max(...runs.map(r => r.end));
+
+  function draw(t) {
+    clock.textContent = Math.min(t, total).toFixed(1) + " s";
+    for (const r of runs) {
+      let i = r.pts.findIndex(p => p[0] > t);
+      const done = i < 0;
+      if (done) i = r.pts.length;
+      const shown = r.pts.slice(0, Math.max(i, 1)).map(p => [p[1], p[2]]);
+      if (!done && i > 0) {
+        const a = r.pts[i - 1], b = r.pts[i], f = (t - a[0]) / (b[0] - a[0]);
+        shown.push([a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]);
+      }
+      const [x, y] = shown.at(-1);
+      r.trail.setAttribute("d", "M" + shown.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L"));
+      r.dot.setAttribute("cx", x); r.dot.setAttribute("cy", y);
+      r.dot.style.display = done && r.crashed ? "none" : "";
+      if (r.cross) r.cross.style.display = done ? "" : "none";
+      r.label.textContent = done ? (r.crashed ? "crashed" : r.end.toFixed(1) + " s") : "";
+    }
+  }
+
+  let start = null, frame = 0;
+  function tick(now) {
+    start ??= now;
+    const t = (now - start) / 1000;
+    draw(t);
+    if (t > total + HOLD_S) start = null;
+    frame = requestAnimationFrame(tick);
+  }
+  const play = () => { cancelAnimationFrame(frame); start = null; frame = requestAnimationFrame(tick); };
+  document.getElementById("replay").addEventListener("click", play);
+  matchMedia("(prefers-reduced-motion: reduce)").matches ? draw(total) : play();
+}).catch(() => { note.textContent = "The lap data did not load. Reload the page to try again."; });
+
+const copy = document.getElementById("copy");
+copy.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(document.getElementById("bibtex").textContent);
+  copy.textContent = "Copied";
+  setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1500);
+});
+</script>
+</body>
+</html>
