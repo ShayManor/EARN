@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Online RL Must Earn Control of the Robot</title>
-<meta name="description" content="EARN trains an RL policy on the robot and gives it more control after each completed lap. Boston Dynamics Spot doubles its controller's speed in 75 laps.">
+<meta name="description" content="Can a robot get better just by practicing? EARN makes the policy earn control of the robot. A Boston Dynamics Spot doubled its speed in 26 minutes of practice.">
 <meta property="og:title" content="Online RL Must Earn Control of the Robot">
-<meta property="og:description" content="EARN trains an RL policy on the robot and gives it more control after each completed lap.">
+<meta property="og:description" content="Can a robot get better just by practicing? A Boston Dynamics Spot doubled its speed in 26 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shaymanor.github.io/EARN/">
 <meta property="og:image" content="https://shaymanor.github.io/EARN/static/method.png">
@@ -70,6 +70,7 @@ pre { margin: 24px 0 0; padding: 20px; overflow-x: auto; background: #f4f6f8; bo
     <div class="links">
       <a class="button primary" href="https://arxiv.org/abs/2612.19296">Paper</a>
       <a class="button" href="https://github.com/ShayManor/EARN">Code</a>
+      <a class="button" href="https://huggingface.co/ShayManor/EARN">Weights and data</a>
     </div>
   </header>
 
@@ -86,9 +87,22 @@ pre { margin: 24px 0 0; padding: 20px; overflow-x: auto; background: #f4f6f8; bo
   </figure>
 
   <section>
-    <h2>Spot doubles its controller’s speed in 75 laps of practice</h2>
-    <p>EARN trains a reinforcement learning policy directly on the robot, starting from the controller it already runs. On a Boston Dynamics Spot, that controller is pure pursuit tuned to 0.70 m/s. After 75 training laps, Spot walks the oval 2.03 times as fast.</p>
-    <p>Spot crashed 5 times while training with EARN, and 11 to 18 times with the other RL methods. It tracks the path less accurately at the higher speed, with 1.9 times the controller’s mean error.</p>
+    <h2>Can a robot get better just by practicing?</h2>
+    <p>Intuitively yes, with no simulator and no human feedback. That’s the entire point of online RL. In real life it’s much more complicated.</p>
+    <p>A new policy is bad, and a bad policy keeps crashing the robot, which causes damage and takes a human operator to fix. The intuitive fix is to start from a simple prebuilt controller and slowly let the policy take control. If the policy takes control too early, you crash and train on garbage. If it takes over too late, you waste time and compute without learning.</p>
+  </section>
+
+  <section>
+    <h2>The trick is to make the policy earn control</h2>
+    <p>The policy starts with no control and learns by imitating the controller. It gains a little more control after every successful lap and loses twice as much every time it crashes. By the end, it’s driving on its own and learning from every lap.</p>
+    <figure>
+      <img src="static/method.png" width="1960" height="859" loading="lazy" alt="The RL policy and the controller are blended with weights alpha and one minus alpha. A completed lap raises alpha and a crash lowers it.">
+    </figure>
+  </section>
+
+  <section>
+    <h2>Spot doubled its speed in 26 minutes of practice</h2>
+    <p>Spot crashed 5 times while learning with EARN. With the other RL methods it crashed 11, 14, and 18 times, and all of them ended up slower. At the higher speed Spot is less accurate, with 1.9 times the controller’s mean distance from the path.</p>
     <figure class="narrow">
       <img src="static/hardware.svg" width="354" height="238" loading="lazy" alt="Training speed on Spot for four methods. EARN reaches about twice the controller's speed with 5 crashes, DFLF levels off near 1.6 times with 11, CHEQ near 1.2 times with 18, and IBRL stays at the controller's speed with 14.">
       <figcaption>Training speed on Spot, one run per method. Red marks are crashes.</figcaption>
@@ -96,17 +110,8 @@ pre { margin: 24px 0 0; padding: 20px; overflow-x: auto; background: #f4f6f8; bo
   </section>
 
   <section>
-    <h2>Each completed lap gives the policy more control</h2>
-    <p>The robot executes a weighted blend of the policy’s command and the controller’s command. The policy’s weight α starts at 0, rises one step after each completed lap, and falls two steps after each failed lap. At α = 1 the policy controls the robot alone.</p>
-    <p>The same weight appears in the training loss, which keeps the policy close to the controller while α is low.</p>
-    <figure>
-      <img src="static/method.png" width="1960" height="859" loading="lazy" alt="The RL policy and the controller are blended with weights alpha and one minus alpha. A completed lap raises alpha and a crash lowers it.">
-    </figure>
-  </section>
-
-  <section>
-    <h2>EARN is the fastest of five methods on three simulated robots</h2>
-    <p>With EARN, the simulated Spot is 1.71 times as fast as its controller, a Crazyflie drone 1.67 times, and a Franka arm 2.61 times. All three also track the path more accurately than under the controller.</p>
+    <h2>A simulated quadruped, drone, and robot arm got 1.7 to 2.6x faster</h2>
+    <p>EARN was the fastest of five methods on all three robots, and each robot also tracked its path more accurately than its controller did.</p>
     <figure class="wide">
       <img src="static/simulation.svg" loading="lazy" alt="Evaluation speed, training speed, tracking error, and authority for EARN, DFLF, CHEQ, IBRL, and ILC on simulated Spot, drone, and arm.">
       <figcaption>Means over 10 seeds, with a 95% interval for EARN. Speeds are relative to the controller.</figcaption>
